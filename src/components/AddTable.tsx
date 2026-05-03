@@ -13,6 +13,7 @@ function AddTable({ onAdd }: AddTableProps) {
     type: 'snooker',
     color: '#3b82f6',
     status: 10,
+    category: 'normal',
     isLocked: false 
   });
 
@@ -23,7 +24,7 @@ function AddTable({ onAdd }: AddTableProps) {
       id: Date.now(),
       name: formData.name || `Új ${formData.type}`,
       type: formData.type,
-      category: 'Normál',
+      category: formData.category,
       position: { x: 600, y: 390 },
       color: formData.color,
       status: formData.status,
@@ -32,7 +33,7 @@ function AddTable({ onAdd }: AddTableProps) {
 
     onAdd(newTable);
     setIsOpen(false);
-    setFormData({ name: '', type: 'snooker', color: '#3b82f6', status: 10, isLocked: false });
+    setFormData({ name: '', type: 'snooker', color: '#3b82f6', status: 10, category: 'normal', isLocked: false });
   };
 
   return (
@@ -102,6 +103,30 @@ function AddTable({ onAdd }: AddTableProps) {
               />
               <div className="flex justify-between text-[10px] text-gray-600 mt-1 px-1">
                 <span>Rossz ----------- Kiváló</span>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <label className="block text-[10px] font-bold text-gray-500 uppercase mb-1 ml-1">Kategória: </label>
+                <select
+                  className="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white text-sm outline-none focus:ring-2 focus:ring-blue-500"
+                  value={formData.category}
+                  onChange={(e) => setFormData({ ...formData, category: e.target.value })}
+                >
+                  <option value="kids">Gyermek</option>
+                  <option value="normal">Normal</option>
+                  <option value="competition">Kompetitív</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-[10px] font-bold text-gray-500 uppercase mb-1 ml-1">Szín: </label>
+                <input
+                  type="color"
+                  className="h-11 w-full bg-gray-900 border border-gray-700 rounded-lg p-1 cursor-pointer"
+                  value={formData.color}
+                  onChange={(e) => setFormData({ ...formData, color: e.target.value })}
+                />
               </div>
             </div>
 
