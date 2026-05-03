@@ -24,7 +24,7 @@ function AddTable({ onAdd }: AddTableProps) {
       name: formData.name || `Új ${formData.type}`,
       type: formData.type,
       category: 'Normál',
-      position: { x: 50, y: 50 },
+      position: { x: 600, y: 390 },
       color: formData.color,
       status: formData.status,
       isLocked: formData.isLocked
@@ -57,7 +57,6 @@ function AddTable({ onAdd }: AddTableProps) {
               <input
                 required
                 type="text"
-                placeholder="Pl. Piros csocsó a sarokban"
                 className="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white text-sm outline-none focus:ring-2 focus:ring-blue-500 transition-all"
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
