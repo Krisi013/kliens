@@ -46,7 +46,6 @@ function Table({ table, size, isSelected, onSelect }: TableProps) {
         zIndex: isSelected ? 10 : 1
       }}
     >
-      <span className="text-[10px] font-bold uppercase opacity-70">{table.type}</span>
       <span className="font-medium text-xs">{table.name || "Névtelen"}</span>
     </div>
   )
