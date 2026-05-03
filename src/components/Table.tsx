@@ -6,6 +6,7 @@ export interface TableData {
   position: { x: number; y: number }
   color: string
   status: number
+  isLocked: boolean
 }
 
 export interface RoomSize {

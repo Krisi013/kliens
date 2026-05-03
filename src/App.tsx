@@ -7,9 +7,10 @@ import Room from "./components/Room"
 import Summary from "./components/Summary"
 import TableEditor from "./components/TableEdit"
 import { type TableData, type RoomSize } from "./components/Table"
+import AddTable from "./components/AddTable"
 
 function App() {
-  const [tables, setTables] = useState<TableData[]>(tablesData.map(t => ({ ...t, name: t.type })))
+  const [tables, setTables] = useState<TableData[]>(tablesData.map(t => ({ ...t, name: t.type, isLocked: t["is-locked"] ?? false })))
   const [roomSize, setRoomSize] = useState<RoomSize>({ w: 800, h: 500 })
   const [selectedId, setSelectedId] = useState<number | null>(null)
 
@@ -40,6 +41,10 @@ function App() {
   const handleDeleteTable = (id: number) => {
     setTables(tables.filter(t => t.id !== id))
     setSelectedId(null);
+  };
+
+  const handleAddTable = (newTable: TableData) => {
+    setTables([...tables, newTable]);
   };
 
   const selectedTable = tables.find(t => t.id === selectedId) || null;
@@ -76,6 +81,8 @@ function App() {
         onDelete={handleDeleteTable}
         onClose={() => setSelectedId(null)}
       />
+
+      <AddTable onAdd={handleAddTable} />
     </div>
   )
 }

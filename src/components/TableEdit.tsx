@@ -73,6 +73,18 @@ function TableEditor({ table, onUpdate, onClose, onDelete }: TableEditorProps) {
             <span className="text-xs font-mono text-blue-400">X: {table.position.x} | Y: {table.position.y}</span>
           </div>
         </div>
+
+        <div className={`flex items-center justify-between p-3 rounded-lg border transition-all ${table.isLocked ? 'bg-blue-600/10 border-blue-600/50' : 'bg-gray-900 border-gray-800'}`}>
+          <div className="flex flex-col">
+          <input 
+            type="checkbox" 
+            className="w-5 h-5 rounded border-gray-700 text-blue-600 focus:ring-blue-500 cursor-pointer bg-gray-800"
+            checked={table.isLocked || false}
+            onChange={(e) => onUpdate({ ...table, isLocked: e.target.checked })}
+          />
+            <span className="text-xs font-bold text-gray-200">Asztal rögzítése (isLocked)</span>
+          </div>
+        </div>
       </div>
 
       <div className="mt-auto pt-6">
@@ -83,6 +95,8 @@ function TableEditor({ table, onUpdate, onClose, onDelete }: TableEditorProps) {
           Asztal törlése
         </button>
       </div>
+
+      
     </div>
   )
 }
